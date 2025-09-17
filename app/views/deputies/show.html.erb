@@ -1,0 +1,39 @@
+<%= link_to "Voltar para o Ranking", deputies_path(state: @deputy.state) %>
+<hr>
+
+<div style="display: flex; align-items: center; gap: 20px;">
+  <img src="http://www.camara.leg.br/internet/deputado/bandep/<%= @deputy.ideCadastro %>.jpg" alt="<%= @deputy.name %>" width="100">
+  <h1>Gastos de <%= @deputy.name %></h1>
+</div>
+
+<h3>Maior Despesa</h3>
+<% if @highest_expense %>
+  <div style="border: 2px solid red; padding: 10px; margin-bottom: 20px;">
+    <p><strong>Fornecedor:</strong> <%= @highest_expense.supplier %></p>
+    <p><strong>Valor:</strong> <strong style="color: red;"><%= number_to_currency(@highest_expense.amount) %></strong></p>
+    <p><strong>Data:</strong> <%= l @highest_expense.issued_at, format: :long %></p>
+    <p><%= link_to "Ver Documento", @highest_expense.document_url, target: "_blank" %></p>
+  </div>
+<% end %>
+
+<h3>Todas as Despesas</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Fornecedor</th>
+      <th>Valor</th>
+      <th>Documento</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @expenses.each do |expense| %>
+      <tr>
+        <td><%= l expense.issued_at, format: :short %></td>
+        <td><%= expense.supplier %></td>
+        <td><%= number_to_currency(expense.amount) %></td>
+        <td><%= link_to "Link", expense.document_url, target: "_blank" if expense.document_url.present? %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

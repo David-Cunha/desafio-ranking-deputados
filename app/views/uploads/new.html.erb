@@ -1,0 +1,29 @@
+<h1>Ranking de Gastos dos Deputados</h1>
+<p>Faça o upload do arquivo CSV (Ano-2024.csv) e informe a sigla do seu estado para começar.</p>
+
+<%= form_with url: uploads_path, method: :post, local: true do |form| %>
+  <div>
+    <%= form.label :csv_file, "Arquivo CSV:" %>
+    <%= form.file_field :csv_file, required: true %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= form.label :state, "Sigla do seu Estado (ex: CE):" %>
+    <%= form.text_field :state, required: true, maxlength: 2, style: "text-transform:uppercase" %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= form.submit "Processar Arquivo" %>
+  </div>
+<% end %>
+
+<% if flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
+<% if flash[:notice] %>
+  <p style="color: green;"><%= flash[:notice] %></p>
+<% end %>

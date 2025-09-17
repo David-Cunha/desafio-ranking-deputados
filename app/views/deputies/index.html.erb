@@ -1,0 +1,25 @@
+<h1>Ranking de Gastos dos Deputados de <%= @state %></h1>
+<p><%= link_to "Importar outro arquivo", new_upload_path %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Foto</th>
+      <th>Nome</th>
+      <th>Total Gasto</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @deputies.each do |deputy| %>
+      <tr>
+        <td>
+          <img src="http://www.camara.leg.br/internet/deputado/bandep/<%= deputy.ideCadastro %>.jpg" alt="<%= deputy.name %>" width="50" style="border-radius: 50%;">
+        </td>
+        <td><%= deputy.name %></td>
+        <td><%= number_to_currency(deputy.total_spent, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+        <td><%= link_to "Ver Detalhes", deputy_path(deputy) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
